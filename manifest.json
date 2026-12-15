@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Shopee Radar",
+  "version": "1.0.0",
+  "description": "Hide Shopee search result product boxes matching configurable shipping and location criteria.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_security_policy": "script-src 'self'; object-src 'none';",
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/icon.svg",
+      "96": "icons/icon.svg"
+    },
+    "default_title": "Shopee Radar",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://shopee.tw/*",
+        "file:///*/test.html"
+      ],
+      "css": [
+        "content/filter.css"
+      ],
+      "js": [
+        "shared/criteria.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "shopee-radar@local.extension",
+      "strict_min_version": "109.0"
+    }
+  }
+}

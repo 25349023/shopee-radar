@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopee Radar</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-container">
+    <header class="popup-header">
+      <img class="popup-icon" src="../icons/icon.svg" alt="Shopee Radar icon">
+      <div>
+        <h1 class="popup-title">Shopee Radar</h1>
+        <p class="popup-subtitle">Hide products matching checked criteria</p>
+      </div>
+    </header>
+
+    <section class="criteria-section" aria-label="Filter criteria">
+      <ul id="criteria-list" class="criteria-list"></ul>
+    </section>
+
+    <footer class="popup-footer">
+      <p id="status-text" class="status-text">Loading...</p>
+    </footer>
+  </main>
+
+  <script src="../shared/criteria.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

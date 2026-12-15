@@ -1,0 +1,4 @@
+li.shopee-search-item-result__item[data-shopee-radar-hidden="true"],
+li[data-sqe="item"][data-shopee-radar-hidden="true"] {
+  display: none !important;
+}
