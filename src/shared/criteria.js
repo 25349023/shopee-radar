@@ -109,16 +109,20 @@
   }
 
   /**
-   * Evaluate which active criteria match a product box element.
+   * Evaluate which criteria match a product box element.
+   * When settings is provided, only enabled criteria are checked.
    *
    * @param {Element} itemEl - Product box element.
-   * @param {Record<string, boolean>} settings - Normalized settings map.
-   * @returns {string[]} Matching enabled criterion IDs.
+   * @param {Record<string, boolean>} [settings] - Optional normalized settings map.
+   * @returns {string[]} Matching criterion IDs.
    */
   function getMatchingCriteriaIds(itemEl, settings) {
     const matched = [];
     for (const criterion of CRITERIA) {
-      if (settings[criterion.id] && itemMatchesCriterion(itemEl, criterion)) {
+      if (
+        (!settings || settings[criterion.id]) &&
+        itemMatchesCriterion(itemEl, criterion)
+      ) {
         matched.push(criterion.id);
       }
     }

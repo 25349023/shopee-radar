@@ -27,12 +27,14 @@
 
     let hidden = 0;
     for (const item of items) {
-      const matchedIds = getMatchingCriteriaIds(item, currentSettings);
+      const matchedIds = getMatchingCriteriaIds(item);
+      let shouldHide = false;
       for (const id of matchedIds) {
         matchedByCriterion[id] += 1;
+        if (currentSettings[id]) {
+          shouldHide = true;
+        }
       }
-
-      const shouldHide = matchedIds.length > 0;
       if (shouldHide) {
         hidden += 1;
         if (item.getAttribute(HIDDEN_ATTR) !== "true") {
