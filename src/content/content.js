@@ -111,14 +111,17 @@
     }
 
     if (ext && ext.runtime && ext.runtime.onMessage) {
-      ext.runtime.onMessage.addListener((message) => {
+      ext.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         if (!message || typeof message !== "object") {
-          return undefined;
+          return false;
         }
         if (message.type === "getStats") {
-          return loadSettings().then(() => applyFilters());
+          loadSettings()
+            .then(() => sendResponse(applyFilters()))
+            .catch(() => sendResponse(null));
+          return true;
         }
-        return undefined;
+        return false;
       });
     }
 
